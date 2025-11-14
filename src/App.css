@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+nav {
+  display: flex;
+  gap: 2rem;
+  height: 2rem;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+nav a:nth-child(2) {
+  background: #0f9b949d;
+  padding: 0.2rem;
+  border-radius: 0.3rem;
+}
+.download-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row-reverse;
+  background: linear-gradient(135deg, #231883, #8707fc);
+  padding: 2rem;
+  direction: rtl;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 5rem;
+}
+
+/* Container Flex: Left Map + Right Card */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap; /* للـ mobile */
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Left Side: Lottie Map */
+.left {
+  flex: 1;
+  margin-right: 1rem;
+  min-width: 34rem;
+  max-width: 500px;
+}
+
+/* Right Side: Card */
+.right {
+  flex: 1;
+  min-width: 300px;
+  max-width: 550px;
+  margin-left: 6rem;
+  z-index: 1;
+}
+
+/* Card Styling */
+.card {
+  background-color: white;
+  border-radius: 2rem;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+.title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #231883;
+  margin-bottom: 1.5rem;
+}
+
+/* Description */
+.description {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #8707fc;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 480px) {
+  .buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  justify-content: center;
+}
+
+.google-play {
+  background: linear-gradient(135deg, #231883, #8707fc);
+  color: white;
+}
+
+.google-play:hover {
+  background: linear-gradient(135deg, #8707fc, #231883);
+}
+
+.app-store {
+  background-color: #ccc;
+  color: #555;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Extra message */
+.message {
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(to right, #231883, #8707fc);
+  color: white;
+  border-radius: 1.5rem;
+  font-weight: 500;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column-reverse; /* البطاقة فوق الخريطة على الموبايل */
+  }
+  .download-page {
+    flex-direction: column-reverse;
+  }
+  .right {
+    width: 98vw;
+   margin: 0;
+  }
+   .left{
+    display: none;
+   }
+  .left,
+  .right {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .message {
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+  }
+}
+/* topbar */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row-reverse ;
+  z-index: 20;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 15px;
+}
+
+.logo img {
+  width: 120px;
+}
+
+.menu-icon {
+  display: none;
+  cursor: pointer;
+}
+
+/* القائمة */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 70%;
+  height: 100vh;
+  background: #1e306d;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  z-index: 999;
+}
+
+.mobile-menu a {
+  color: white;
+  font-size:1.3rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.close-icon {
+  color: white;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* موبايل */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .menu-icon {
+    display: block;
+  }
+}
