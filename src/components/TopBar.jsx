@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
 import logo from "../assets/logo.svg";
@@ -7,26 +7,41 @@ const TopBar = () => {
   const [show, setShow] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
 
-  const controlNavbar = () => {
-    if (!menuOpen) {
-      if (window.scrollY > lastScrollY) {
-        setShow(false);
-      } else {
-        setShow(true);
-      }
-      setLastScrollY(window.scrollY);
-    }
-  };
+    const controlNavbar = useCallback(() => {
+      if (menuOpen) return;
+
+    const currentScrollY = window.scrollY;
+    setShow(currentScrollY < lastScrollY);
+    setLastScrollY(currentScrollY);
+  }, [lastScrollY, menuOpen]);
 
   useEffect(() => {
-    window.addEventListener("scroll", controlNavbar);
+    window.addEventListener("scroll", controlNavbar, { passive: true });
     return () => window.removeEventListener("scroll", controlNavbar);
-  }, [lastScrollY, menuOpen]);
+  }, [controlNavbar]);
+
+  // إغلاق القائمة عند الضغط خارجها
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menuOpen]);
 
   return (
     <>
-      {/* الهيدر */}
+      {/* Header */}
       <AnimatePresence>
         {show && (
           <motion.header
@@ -37,62 +52,79 @@ const TopBar = () => {
             transition={{ duration: 0.4, ease: "easeInOut" }}
           >
             <div className="logo">
-              <img src={logo} alt="Logo" />
+              <img src={logo} alt="EzSouq Logo" />
             </div>
 
             <nav className="nav-links">
-              <a href="https://ezsouq.store/contact-us" target="_blank">
+              <a
+                href="https://ezsouq.store/contact-us"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 تواصل معنا
               </a>
               <a href="/">صفحة التحميل</a>
-              <a href="https://ezsouq.store" target="_blank">
+              <a
+                href="https://ezsouq.store"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 الصفحة الرئيسية
               </a>
             </nav>
 
-            <div
+            <button
               className="menu-icon"
-              style={{ color: "white" }}
+              aria-label="Open menu"
               onClick={() => setMenuOpen(true)}
             >
               <HiMenu size={28} />
-            </div>
+            </button>
           </motion.header>
         )}
       </AnimatePresence>
 
-      {/* القائمة المنفصلة (لا تختفي بالسكرول) */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <motion.aside
             className="mobile-menu"
-            initial={{ x: 200, opacity: 0 }}
+            ref={menuRef} // إضافة المرجع هنا
+            initial={{ x: 250, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 200, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            exit={{ x: 250, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            <div className="close-icon" onClick={() => setMenuOpen(false)}>
+            <button
+              className="close-icon"
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+            >
               <HiX size={30} />
-            </div>
+            </button>
 
             <a
               href="https://ezsouq.store/contact-us"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
             >
               تواصل معنا
             </a>
+
             <a href="/" onClick={() => setMenuOpen(false)}>
               صفحة التحميل
             </a>
+
             <a
               href="https://ezsouq.store"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
             >
               الصفحة الرئيسية
             </a>
-          </motion.div>
+          </motion.aside>
         )}
       </AnimatePresence>
     </>

@@ -3,33 +3,25 @@ import { motion } from "framer-motion";
 import { FaGooglePlay, FaApple } from "react-icons/fa";
 import Lottie from "lottie-react";
 import syriaMap from "../assets/web home animation.json";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { useSEO } from "../hooks/useSEO";
 
 const DownloadPage = () => {
+    useSEO({
+    title: "تحميل تطبيق EzSouq مباشرة للأندرويد والآيفون",
+    description:
+      "قم بتنزيل تطبيق EzSouq للأندرويد والآيفون مباشرة! استمتع بأفضل تجربة تسوق في سوريا مع آخر الميزات والتحديثات.",
+    keywords: "تحميل, EzSouq, تطبيق, أندرويد, iOS, سوريا",
+    author: "EzSouq",
+    og: {
+      title: "تحميل تطبيق EzSouq مباشرة",
+      description:
+        "قم بتنزيل تطبيق EzSouq للأندرويد والآيفون مباشرة! استمتع بأفضل تجربة تسوق في سوريا.",
+      type: "website",
+      url: "https://download.ezsouq.store",
+    },
+  });
   return (
-    <HelmetProvider>
-      <>
-        {/* SEO */}
-        <Helmet>
-          <title>تحميل تطبيق EzSouq مباشرة للأندرويد والآيفون</title>
-          <meta
-            name="description"
-            content="قم بتنزيل تطبيق EzSouq للأندرويد والآيفون مباشرة! استمتع بأفضل تجربة تسوق في سوريا مع آخر الميزات والتحديثات."
-          />
-          <meta
-            name="keywords"
-            content="تحميل, EzSouq, تطبيق, أندرويد, iOS, سوريا"
-          />
-          <meta name="author" content="EzSouq" />
-          <meta property="og:title" content="تحميل تطبيق EzSouq مباشرة" />
-          <meta
-            property="og:description"
-            content="قم بتنزيل تطبيق EzSouq للأندرويد والآيفون مباشرة! استمتع بأفضل تجربة تسوق في سوريا مع آخر الميزات والتحديثات."
-          />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://download.ezsouq.store" />
-        </Helmet>
-
+      <>  
         {/* Page Content */}
         <div className="download-page flex flex-col md:flex-row items-center justify-center p-8 gap-8">
           {/* Left: Lottie Syria Map */}
@@ -70,7 +62,7 @@ const DownloadPage = () => {
               transition={{ delay: 0.9, duration: 0.8 }}
             >
               <motion.a
-                href="../../public/app-arm64-v8a-release.apk"
+                href="/public/app-arm64-v8a-release.apk"
                 download
                 className="btn google-play flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700"
                 whileHover={{
@@ -111,7 +103,6 @@ const DownloadPage = () => {
           </motion.div>
         </div>
       </>
-    </HelmetProvider>
   );
 };
 

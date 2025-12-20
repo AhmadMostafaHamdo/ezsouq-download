@@ -16,7 +16,6 @@ nav a {
 }
 nav a:nth-child(2) {
   background: #0f9b949d;
-  padding: 0.2rem;
   border-radius: 0.3rem;
 }
 .download-page {
@@ -143,7 +142,7 @@ nav a:nth-child(2) {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .container {
     flex-direction: column-reverse; /* البطاقة فوق الخريطة على الموبايل */
   }
