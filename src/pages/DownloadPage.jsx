@@ -62,7 +62,7 @@ const DownloadPage = () => {
               transition={{ delay: 0.9, duration: 0.8 }}
             >
               <motion.a
-                href="/public/app-arm64-v8a-release.apk"
+                href="/app-arm64-v8a-release.apk"
                 download
                 className="btn google-play flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700"
                 whileHover={{
